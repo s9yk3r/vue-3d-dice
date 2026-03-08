@@ -1,0 +1,12 @@
+{
+    "extends": ["stylelint-config-standard"],
+    "rules": {
+        "keyframes-name-pattern": null,
+        "at-rule-no-unknown": null,
+        "block-no-empty": null,
+        "selector-class-pattern": [],
+        "selector-id-pattern": [],
+        "no-descending-specificity": null,
+        "rule-empty-line-before": ["always", { "except": ["after-rule", "before-rule"] }]
+    }
+}

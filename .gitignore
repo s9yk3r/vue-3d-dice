@@ -1,5 +1,28 @@
 node_modules/
 dist/
+tmp/
 *.local
 .DS_Store
 Thumbs.db
+
+# IDE Files
+#-------------------------
+/nbproject/
+.idea/*
+./windsurf/*
+
+## Sublime Text cache files
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+/tests/tests/
+/tests/results/
+/node_modules/
+/qodana.yaml
+/psalm.xml
+/.vscode/
+.windsurf/workflows/eslint.md
+/guidelines.md
+/.aiassistant/

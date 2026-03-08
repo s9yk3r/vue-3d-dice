@@ -1,51 +1,56 @@
-# react-3d-dice
+# vue-3d-dice
 
-3D dice renderer for React using Three.js. Renders D4, D6, D8, D10, D12, and D20 with canvas-textured face labels, settle animations, and optional D6 dot pips.
+3D dice renderer for Vue.js using Three.js. This is a Vue port of the original [react-3d-dice](https://github.com/ChefJulio/react-3d-dice). Renders D4, D6, D8, D10, D12, and D20 with canvas-textured face labels, settle animations, and optional D6 dot pips.
 
-![react-3d-dice demo](demo.gif)
+![vue-3d-dice demo](demo.gif)
 
 ## Install
 
 ```bash
-npm install react-3d-dice three
+npm install vue-3d-dice three
 ```
 
-> **Peer dependencies:** `react >= 17`, `react-dom >= 17`, `three >= 0.150`
+> **Peer dependencies:** `vue.js >= 3.5.29`, `three >= 0.183.2`
 
 ## Quick Start
 
-```jsx
-import { useState } from 'react';
-import Dice3D from 'react-3d-dice';
+```js
+<script setup>
+import { ref } from 'vue'
+import Dice3D from './components/Dice3D.vue'
 
-function App() {
-  const [results, setResults] = useState([]);
-  const [isRolling, setIsRolling] = useState(false);
-  const [trigger, setTrigger] = useState(0);
+const results = ref([])
+const isRolling = ref(false)
+const trigger = ref(0)
 
-  const roll = () => {
-    setIsRolling(true);
-    const newResults = Array.from({ length: 2 }, () =>
-      Math.floor(Math.random() * 6) + 1
-    );
-    setResults(newResults);
-    setTrigger(t => t + 1);
-    setTimeout(() => setIsRolling(false), 800);
-  };
+const roll = () => {
+  isRolling.value = true
 
-  return (
-    <div>
-      <Dice3D
-        sides={6}
-        color={0x3b82f6}
-        results={results}
-        isRolling={isRolling}
-        rollTrigger={trigger}
-      />
-      <button onClick={roll}>Roll 2D6</button>
-    </div>
-  );
+  results.value = Array.from({ length: 1 }, () =>
+    Math.floor(Math.random() * 6) + 1
+  )
+  trigger.value++
+
+  setTimeout(() => {
+    isRolling.value = false
+  }, 800)
 }
+</script>
+
+<template>
+  <main>
+    <Dice3D :sides="20"
+            className="dice3d"
+            :color="0x42d392"
+            :results="results"
+            :isRolling="isRolling"
+            :rollTrigger="trigger" />
+    <button @click.prevent.stop="roll"
+            :disabled="isRolling">
+      {{ isRolling ? 'Rolling...' : 'Roll 1D20' }}
+    </button>
+  </main>
+</template>
 ```
 
 ## Props
@@ -83,15 +88,15 @@ Opposite faces always sum to N+1 (e.g. D6: 7, D20: 21).
 For advanced usage (custom Three.js scenes), import engine utilities:
 
 ```js
-import { buildDieMesh, settleQuat, createGeometry } from 'react-3d-dice';
+import { buildDieMesh, settleQuat } from '@/utils/diceEngine.js'
 
 // Build a die mesh for your own scene
-const mesh = buildDieMesh(20, 0xef4444, 'numbers');
-scene.add(mesh);
+const mesh = buildDieMesh(20, 0x42d392, 'numbers')
+scene.add(mesh)
 
 // Get settle quaternion for a result
-const quat = settleQuat(mesh, 17, 20);
-mesh.quaternion.copy(quat);
+const quat = settleQuat(mesh, 17, 20)
+mesh.quaternion.copy(quat)
 ```
 
 ### Engine Exports

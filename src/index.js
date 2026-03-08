@@ -1,6 +1,6 @@
-// Default export: React component
-export { default } from './Dice3D.jsx';
-export { default as Dice3D } from './Dice3D.jsx';
+// Default export: Vue component
+export { default as Dice3D } from './components/Dice3D.vue'
+export { default } from './components/Dice3D.vue'
 
 // Engine utilities for advanced usage (custom Three.js scenes, etc.)
 export {
@@ -19,5 +19,5 @@ export {
   FACE_LABELED,
   LABEL_SIZE,
   SETTLE_SECS,
-  D6_NUMBERS,
-} from './diceEngine.js';
+  D6_NUMBERS
+} from './utils/diceEngine.js'
